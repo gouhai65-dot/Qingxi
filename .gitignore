@@ -1,0 +1,23 @@
+# Compiled files and local builds
+*.exe
+*.dll
+*.pdb
+*.zip
+bin/
+obj/
+
+# Preview.cs renders the local app list. Keep all captures private.
+*.png
+!Light.png
+*.log
+*.dmp
+
+# Editors and local settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.env
+Thumbs.db
+Desktop.ini
