@@ -1,12 +1,18 @@
-<img src="./Light.png" width="68" alt="轻息图标">
+[![直接下载轻息 2.0.0 EXE（Windows 11 x64）](./docs/download-windows.svg)](https://github.com/gouhai65-dot/Qingxi/releases/download/v2.0.0/Qingxi-2.0.0-win-x64.exe)
 
-# 轻息 Qingxi 2.0
+免安装 · 264 KB · [版本说明与 SHA-256 校验值](https://github.com/gouhai65-dot/Qingxi/releases/tag/v2.0.0)
+
+# <img src="./Light.png" width="32" alt=""> 轻息 Qingxi 2.0
 
 轻息是 Windows 11 上的后台应用调节工具。内存持续紧张时，它会分批整理空闲进程的工作集。后台应用持续占用 CPU 时，它会调整调度策略，切回该应用时恢复原设置。其他应用可以保持打开，无需最小化或逐个勾选。
 
 使用 C# 和 WPF 开发，面向 64 位 Windows 11 和 .NET Framework 4.8 系列。普通用户权限即可运行，无需安装服务、联网或设置开机自启。
 
 ## 快速开始
+
+[下载 Windows 11 x64 便携版](https://github.com/gouhai65-dot/Qingxi/releases/download/v2.0.0/Qingxi-2.0.0-win-x64.exe)，双击 `Qingxi-2.0.0-win-x64.exe` 即可开启自动调节。此版本未进行数字签名。
+
+### 从源码编译（可选）
 
 [下载源码 ZIP](https://github.com/gouhai65-dot/Qingxi/archive/refs/heads/main.zip) 并解压，在包含 `build.ps1` 的目录打开 PowerShell。也可以使用 Git 克隆本仓库。
 
