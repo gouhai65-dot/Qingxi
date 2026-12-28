@@ -1,0 +1,144 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="轻息  ·  调节设置"
+ Width="556" Height="582" MinWidth="438" MinHeight="365"
+ WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" SnapsToDevicePixels="True"
+ Background="#F2F6F7" Foreground="#162E36" FontFamily="Microsoft YaHei UI" FontSize="13">
+ <Window.Resources>
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="CornerRadius" Value="12"/>
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="#DDE7EA"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="17,13"/>
+   <Setter Property="Margin" Value="0,0,0,10"/>
+  </Style>
+  <Style x:Key="Description" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#526B76"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="LineHeight" Value="20"/>
+   <Setter Property="Margin" Value="0,4,0,0"/>
+  </Style>
+  <Style x:Key="Switch" TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="HorizontalAlignment" Value="Stretch"/>
+   <Setter Property="FontSize" Value="15"/>
+   <Setter Property="FontWeight" Value="Bold"/>
+   <Setter Property="Foreground" Value="#162E36"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <Grid Background="Transparent" MinHeight="25">
+       <ContentPresenter VerticalAlignment="Center" Margin="0,0,54,0"/>
+       <Border x:Name="Track" CornerRadius="11" Width="40" Height="22" Padding="3" Background="#95A8AE" HorizontalAlignment="Right">
+        <Ellipse x:Name="Knob" Fill="White" Width="16" Height="16" HorizontalAlignment="Left"/>
+       </Border>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+        <Setter TargetName="Track" Property="Background" Value="#08796F"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Track" Property="Opacity" Value="0.83"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Height" Value="34"/>
+   <Setter Property="Padding" Value="14,0"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#08796F"/>
+   <Setter Property="Background" Value="#E3F5F1"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".83"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".70"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="18,0">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="56"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel>
+   <TextBlock Text="调节设置" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+   <Button Name="Defaults" Content="恢复默认参数" HorizontalAlignment="Right" Background="Transparent" Padding="6,0" ToolTip="仅重置内存和 CPU 选项，保留排除名单。"/>
+  </DockPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel>
+    <Border Style="{StaticResource Card}">
+     <StackPanel>
+      <CheckBox Name="Memory" Style="{StaticResource Switch}" Content="整理后台内存"/>
+      <TextBlock Style="{StaticResource Description}" Text="内存占用连续达到设定值时，分批整理低活动进程。"/>
+      <Grid Name="ThresholdRow" Margin="0,10,0,0">
+       <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
+       </Grid.ColumnDefinitions>
+       <TextBlock Text="触发阈值" Foreground="#526B76" VerticalAlignment="Center"/>
+       <Slider Name="Threshold" Grid.Column="1" Minimum="75" Maximum="95" TickFrequency="1"
+         SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+         VerticalAlignment="Center" Margin="12,0" AutomationProperties.Name="内存整理触发阈值，百分比"
+         ToolTip="可调范围为 75% 到 95%，默认值为 85%。"/>
+       <Border Grid.Column="2" Background="#E3F5F1" CornerRadius="6" Padding="9,4">
+        <TextBlock Name="ThresholdText" Text="85%" FontFamily="Segoe UI Semibold" FontSize="14" Foreground="#08796F"/>
+       </Border>
+      </Grid>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}">
+     <StackPanel>
+      <CheckBox Name="Cpu" Style="{StaticResource Switch}" Content="后台 CPU 降载"/>
+      <TextBlock Style="{StaticResource Description}" Text="后台负载持续偏高时降低调度优先级，切回应用时恢复。"/>
+      <CheckBox Name="CpuSets" Content="高负载时优先使用部分逻辑处理器（CPU Sets）"
+        VerticalContentAlignment="Center" Cursor="Hand" Margin="0,10,0,0" Foreground="#21434B"
+        ToolTip="需要至少 8 个逻辑处理器。关闭此项仍可降低优先级并使用节能调度。"/>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}" Margin="0">
+     <StackPanel>
+      <DockPanel>
+       <Button Name="Remove" DockPanel.Dock="Right" Content="取消排除" Height="28" Padding="10,0"
+         ToolTip="允许选中的应用重新参与调节。保存后生效。"/>
+       <TextBlock Name="ListTitle" Text="排除名单" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+      </DockPanel>
+      <TextBlock Style="{StaticResource Description}" Text="按程序完整路径匹配。更新或移动后若路径改变，请重新排除。"/>
+      <Grid Height="96" Margin="0,9,0,0">
+       <ListBox Name="Excluded" BorderThickness="0" Background="#F5F8F9" Foreground="#27454E"
+         HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         ScrollViewer.VerticalScrollBarVisibility="Auto" SelectionMode="Extended"
+         AutomationProperties.Name="已排除应用的路径">
+        <ListBox.ItemTemplate>
+         <DataTemplate>
+          <TextBlock Text="{Binding}" ToolTip="{Binding}" Padding="4,3" TextTrimming="CharacterEllipsis"/>
+         </DataTemplate>
+        </ListBox.ItemTemplate>
+       </ListBox>
+       <TextBlock Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#526B76"
+         Text="在应用列表中点击「排除」，可长期保护该应用。" TextWrapping="Wrap" Margin="12,0"/>
+      </Grid>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+  </ScrollViewer>
+  <DockPanel Grid.Row="2" Margin="0,13,0,14">
+   <Button DockPanel.Dock="Right" Name="Apply" Content="保存" MinWidth="80" Background="#08796F" Foreground="White" FontWeight="Bold" IsDefault="True"/>
+   <Button DockPanel.Dock="Right" Content="取消" MinWidth="70" Background="White" Foreground="#455E68" Margin="6,0,10,0" IsCancel="True"/>
+   <TextBlock Name="Message" FontSize="12" Foreground="#526B76" TextWrapping="Wrap" VerticalAlignment="Center"/>
+  </DockPanel>
+ </Grid>
+</Window>

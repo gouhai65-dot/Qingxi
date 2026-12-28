@@ -28,7 +28,8 @@ namespace QingXi
         private static extern bool GetSystemTimes(out ulong idle, out ulong kernel, out ulong user);
 
         private static readonly uint StatusSize = (uint)Marshal.SizeOf(typeof(MemoryStatus));
-        private static readonly long Interval = (long)Math.Ceiling(Stopwatch.Frequency * 0.35);
+        internal static readonly long Interval = (long)Math.Ceiling(Stopwatch.Frequency * 0.35);
+        internal static readonly long MaxInterval = Stopwatch.Frequency * 30L;
         private ulong previousIdle, previousKernel, previousUser;
         private long previousStamp;
         private bool haveBaseline;
@@ -58,7 +59,7 @@ namespace QingXi
             // Return the latest raw time even when we retain the CPU baseline.
             sample.SystemTime = kernel + user;
             long now = Stopwatch.GetTimestamp();
-            if (!haveBaseline || now < previousStamp || idle < previousIdle ||
+            if (!haveBaseline || now < previousStamp || now - previousStamp > MaxInterval || idle < previousIdle ||
                 kernel < previousKernel || user < previousUser)
             {
                 lastCpu = -1;

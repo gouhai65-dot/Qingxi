@@ -101,7 +101,17 @@ namespace QingXi
                 {
                     bool matches;
                     if (owner != h || !Matches(h, out matches)) return false;
-                    if (matches) return true;
+                    if (matches)
+                    {
+                        UIntPtr process, system;
+                        if (!GetProcessAffinityMask(h, out process, out system)) return false;
+                        if (process != UIntPtr.Zero && process == system) return true;
+                        // Someone set a hard affinity while the preference was
+                        // active. Relinquish only the soft setting we own.
+                        if (!Restore(h)) return false;
+                        superseded = true;
+                        return false;
+                    }
                     superseded = true;
                     assigned = null;
                     owner = null;
